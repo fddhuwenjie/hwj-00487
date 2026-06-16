@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>局域网拓扑图 - 192.168.1.0/24</title>
+<style>
+  body { margin: 0; padding: 20px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #f5f5f5; }
+  .container { max-width: 1400px; margin: 0 auto; }
+  h1 { color: #333; text-align: center; }
+  .info-bar { background: #fff; padding: 12px 20px; border-radius: 8px; margin-bottom: 15px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); display: flex; gap: 30px; }
+  .info-item { font-size: 14px; }
+  .info-item strong { color: #555; }
+  svg { background: #fff; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); display: block; margin: 0 auto; }
+  .node:hover circle { stroke-width: 4; filter: brightness(1.1); }
+  .detail-panel { position: fixed; right: 20px; top: 100px; width: 380px; max-height: 500px; overflow-y: auto; background: #fff; border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,0.2); padding: 20px; display: none; z-index: 100; }
+  .detail-panel h3 { margin-top: 0; color: #333; border-bottom: 2px solid #eee; padding-bottom: 8px; }
+  .detail-panel .close-btn { float: right; cursor: pointer; background: #eee; border: none; padding: 4px 10px; border-radius: 4px; font-size: 14px; }
+  .detail-panel table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .detail-panel th, .detail-panel td { border: 1px solid #eee; padding: 6px 10px; text-align: left; }
+  .detail-panel th { background: #f9f9f9; }
+  .risk-tag { background: #ffe0e0; color: #c00; padding: 2px 6px; border-radius: 3px; font-size: 11px; }
+  .legend { margin-top: 15px; background: #fff; padding: 12px 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); display: flex; gap: 30px; font-size: 13px; align-items: center; justify-content: center; }
+  .legend-item { display: flex; align-items: center; gap: 8px; }
+  .legend-box { width: 20px; height: 20px; border-radius: 4px; border: 2px solid; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>🖧 局域网拓扑图</h1>
+  <div class="info-bar">
+    <div class="info-item"><strong>网段:</strong> 192.168.1.0/24</div>
+    <div class="info-item"><strong>主机数:</strong> 9</div>
+    <div class="info-item"><strong>开放端口:</strong> 39</div>
+    <div class="info-item"><strong>扫描时间:</strong> 2026-06-16T10:00:00</div>
+    <div class="info-item"><strong>网关:</strong> 192.168.1.1</div>
+  </div>
+
+  <svg width="1200" height="800" viewBox="0 0 1200 800">
+    <defs>
+      <radialGradient id="gwGrad" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#FFD700"/>
+        <stop offset="100%" stop-color="#FFA500"/>
+      </radialGradient>
+      <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="2" dy="2" stdDeviation="3" flood-opacity="0.3"/>
+      </filter>
+    </defs>
+
+    <!-- 连接线路 -->
+    <line x1="600" y1="400" x2="-263" y2="200" stroke="#666" stroke-width="2"/>    <line x1="600" y1="400" x2="-71" y2="400" stroke="#666" stroke-width="2"/>    <line x1="600" y1="400" x2="120" y2="200" stroke="#666" stroke-width="2"/>    <line x1="600" y1="400" x2="312" y2="500" stroke="#666" stroke-width="2"/>    <line x1="600" y1="400" x2="504" y2="300" stroke="#666" stroke-width="2"/>    <line x1="600" y1="400" x2="695" y2="500" stroke="#666" stroke-width="2"/>    <line x1="600" y1="400" x2="887" y2="400" stroke="#666" stroke-width="2"/>    <line x1="600" y1="400" x2="1079" y2="600" stroke="#666" stroke-width="2"/>    <line x1="600" y1="400" x2="1271" y2="400" stroke="#666" stroke-width="2"/>
+
+    <!-- 中心网关 -->
+    <g class="node" onclick="showHostDetail(-1)" style="cursor:pointer;" filter="url(#shadow)">
+      <circle cx="600" cy="400" r="70" fill="url(#gwGrad)" stroke="#8B4513" stroke-width="3"/>
+      <text x="600" y="388" text-anchor="middle" font-size="14" font-weight="bold" fill="#8B4513">🌐 网关</text>
+      <text x="600" y="406" text-anchor="middle" font-size="12" font-weight="bold" fill="#000">192.168.1.1</text>
+      <text x="600" y="422" text-anchor="middle" font-size="10" fill="#333">00:11:22:33:44</text>
+      <text x="600" y="438" text-anchor="middle" font-size="10" fill="#555">3个端口开放</text>
+    </g>
+
+    <!-- 主机节点 -->
+
+    <g class="node" data-host-idx="0" onclick="showHostDetail(0)" style="cursor:pointer;">
+      <circle cx="-263" cy="200" r="50" fill="#ff9999" stroke="#cc0000" stroke-width="2"/>
+      <text x="-263" y="192" text-anchor="middle" font-size="12" font-weight="bold" fill="#000">192.168.1.10</text>
+      <text x="-263" y="208" text-anchor="middle" font-size="9" fill="#333">5个端口</text>
+      <text x="-263" y="220" text-anchor="middle" font-size="8" fill="#555">AA:BB:CC:DD:EE</text>
+    </g>
+    <g class="node" data-host-idx="1" onclick="showHostDetail(1)" style="cursor:pointer;">
+      <circle cx="-71" cy="400" r="50" fill="#ff9999" stroke="#cc0000" stroke-width="2"/>
+      <text x="-71" y="392" text-anchor="middle" font-size="12" font-weight="bold" fill="#000">192.168.1.11</text>
+      <text x="-71" y="408" text-anchor="middle" font-size="9" fill="#333">3个端口</text>
+      <text x="-71" y="420" text-anchor="middle" font-size="8" fill="#555">AA:BB:CC:DD:EE</text>
+    </g>
+    <g class="node" data-host-idx="2" onclick="showHostDetail(2)" style="cursor:pointer;">
+      <circle cx="120" cy="200" r="50" fill="#ff9999" stroke="#cc0000" stroke-width="2"/>
+      <text x="120" y="192" text-anchor="middle" font-size="12" font-weight="bold" fill="#000">192.168.1.20</text>
+      <text x="120" y="208" text-anchor="middle" font-size="9" fill="#333">3个端口</text>
+      <text x="120" y="220" text-anchor="middle" font-size="8" fill="#555">AA:BB:CC:DD:EE</text>
+    </g>
+    <g class="node" data-host-idx="3" onclick="showHostDetail(3)" style="cursor:pointer;">
+      <circle cx="312" cy="500" r="50" fill="#ff9999" stroke="#cc0000" stroke-width="2"/>
+      <text x="312" y="492" text-anchor="middle" font-size="12" font-weight="bold" fill="#000">192.168.1.21</text>
+      <text x="312" y="508" text-anchor="middle" font-size="9" fill="#333">4个端口</text>
+      <text x="312" y="520" text-anchor="middle" font-size="8" fill="#555">AA:BB:CC:DD:EE</text>
+    </g>
+    <g class="node" data-host-idx="4" onclick="showHostDetail(4)" style="cursor:pointer;">
+      <circle cx="504" cy="300" r="50" fill="#ff9999" stroke="#cc0000" stroke-width="2"/>
+      <text x="504" y="292" text-anchor="middle" font-size="12" font-weight="bold" fill="#000">192.168.1.30</text>
+      <text x="504" y="308" text-anchor="middle" font-size="9" fill="#333">5个端口</text>
+      <text x="504" y="320" text-anchor="middle" font-size="8" fill="#555">AA:BB:CC:DD:EE</text>
+    </g>
+    <g class="node" data-host-idx="5" onclick="showHostDetail(5)" style="cursor:pointer;">
+      <circle cx="695" cy="500" r="50" fill="#99dd99" stroke="#006600" stroke-width="2"/>
+      <text x="695" y="492" text-anchor="middle" font-size="12" font-weight="bold" fill="#000">192.168.1.40</text>
+      <text x="695" y="508" text-anchor="middle" font-size="9" fill="#333">5个端口</text>
+      <text x="695" y="520" text-anchor="middle" font-size="8" fill="#555">AA:BB:CC:DD:EE</text>
+    </g>
+    <g class="node" data-host-idx="6" onclick="showHostDetail(6)" style="cursor:pointer;">
+      <circle cx="887" cy="400" r="50" fill="#ff9999" stroke="#cc0000" stroke-width="2"/>
+      <text x="887" y="392" text-anchor="middle" font-size="12" font-weight="bold" fill="#000">192.168.1.50</text>
+      <text x="887" y="408" text-anchor="middle" font-size="9" fill="#333">3个端口</text>
+      <text x="887" y="420" text-anchor="middle" font-size="8" fill="#555">AA:BB:CC:DD:EE</text>
+    </g>
+    <g class="node" data-host-idx="7" onclick="showHostDetail(7)" style="cursor:pointer;">
+      <circle cx="1079" cy="600" r="50" fill="#ff9999" stroke="#cc0000" stroke-width="2"/>
+      <text x="1079" y="592" text-anchor="middle" font-size="12" font-weight="bold" fill="#000">192.168.1.60</text>
+      <text x="1079" y="608" text-anchor="middle" font-size="9" fill="#333">6个端口</text>
+      <text x="1079" y="620" text-anchor="middle" font-size="8" fill="#555">AA:BB:CC:DD:EE</text>
+    </g>
+    <g class="node" data-host-idx="8" onclick="showHostDetail(8)" style="cursor:pointer;">
+      <circle cx="1271" cy="400" r="50" fill="#ff9999" stroke="#cc0000" stroke-width="2"/>
+      <text x="1271" y="392" text-anchor="middle" font-size="12" font-weight="bold" fill="#000">192.168.1.70</text>
+      <text x="1271" y="408" text-anchor="middle" font-size="9" fill="#333">5个端口</text>
+      <text x="1271" y="420" text-anchor="middle" font-size="8" fill="#555">AA:BB:CC:DD:EE</text>
+    </g>
+  </svg>
+
+  <div class="legend">
+    <div class="legend-item"><div class="legend-box" style="background: url(#gwGrad); border-color: #8B4513;"></div> 网关</div>
+    <div class="legend-item"><div class="legend-box" style="background: #99dd99; border-color: #006600;"></div> 普通主机</div>
+    <div class="legend-item"><div class="legend-box" style="background: #ff9999; border-color: #cc0000;"></div> 有风险端口暴露</div>
+    <div class="legend-item"><strong>提示:</strong> 点击节点查看详细信息</div>
+  </div>
+</div>
+
+<div class="detail-panel" id="detailPanel">
+  <button class="close-btn" onclick="document.getElementById('detailPanel').style.display='none'">关闭 ✕</button>
+  <h3 id="detailTitle">主机详情</h3>
+  <div id="detailContent"></div>
+</div>
+
+<script>
+const hosts = [
+  {
+    "ip": "192.168.1.10",
+    "mac": "AA:BB:CC:DD:EE:10",
+    "hostname": "server01.local",
+    "open_ports": [
+      {
+        "port": 22,
+        "service": "SSH",
+        "status": "open",
+        "banner": "OpenSSH 9.0p1 Debian"
+      },
+      {
+        "port": 80,
+        "service": "HTTP",
+        "status": "open",
+        "server": "Apache/2.4.54",
+        "title": "Welcome to Server01"
+      },
+      {
+        "port": 443,
+        "service": "HTTPS",
+        "status": "open",
+        "server": "Apache/2.4.54",
+        "title": "Welcome to Server01"
+      },
+      {
+        "port": 3306,
+        "service": "MySQL",
+        "status": "open",
+        "banner": "8.0.31"
+      },
+      {
+        "port": 8080,
+        "service": "HTTP-Proxy",
+        "status": "open",
+        "server": "Tomcat/9.0.65",
+        "title": "Tomcat Web App"
+      }
+    ]
+  },
+  {
+    "ip": "192.168.1.11",
+    "mac": "AA:BB:CC:DD:EE:11",
+    "hostname": "server02.local",
+    "open_ports": [
+      {
+        "port": 22,
+        "service": "SSH",
+        "status": "open",
+        "banner": "OpenSSH 8.4p1 RHEL"
+      },
+      {
+        "port": 5432,
+        "service": "PostgreSQL",
+        "status": "open",
+        "banner": "14.5"
+      },
+      {
+        "port": 6379,
+        "service": "Redis",
+        "status": "open",
+        "banner": "Redis 7.0.5"
+      }
+    ]
+  },
+  {
+    "ip": "192.168.1.20",
+    "mac": "AA:BB:CC:DD:EE:20",
+    "hostname": "desktop-01.local",
+    "open_ports": [
+      {
+        "port": 22,
+        "service": "SSH",
+        "status": "open",
+        "banner": "OpenSSH 9.1p1 Ubuntu"
+      },
+      {
+        "port": 3389,
+        "service": "RDP",
+        "status": "open"
+      },
+      {
+        "port": 5900,
+        "service": "VNC",
+        "status": "open"
+      }
+    ]
+  },
+  {
+    "ip": "192.168.1.21",
+    "mac": "AA:BB:CC:DD:EE:21",
+    "hostname": "desktop-02.local",
+    "open_ports": [
+      {
+        "port": 135,
+        "service": "RPC",
+        "status": "open"
+      },
+      {
+        "port": 139,
+        "service": "NetBIOS",
+        "status": "open"
+      },
+      {
+        "port": 445,
+        "service": "SMB",
+        "status": "open"
+      },
+      {
+        "port": 3389,
+        "service": "RDP",
+        "status": "open"
+      }
+    ]
+  },
+  {
+    "ip": "192.168.1.30",
+    "mac": "AA:BB:CC:DD:EE:30",
+    "hostname": "nas.local",
+    "open_ports": [
+      {
+        "port": 21,
+        "service": "FTP",
+        "status": "open",
+        "banner": "vsftpd 3.0.5"
+      },
+      {
+        "port": 22,
+        "service": "SSH",
+        "status": "open",
+        "banner": "OpenSSH 8.2p1"
+      },
+      {
+        "port": 80,
+        "service": "HTTP",
+        "status": "open",
+        "server": "lighttpd/1.4.67",
+        "title": "NAS Dashboard"
+      },
+      {
+        "port": 111,
+        "service": "RPC",
+        "status": "open"
+      },
+      {
+        "port": 2049,
+        "service": "NFS",
+        "status": "open"
+      }
+    ]
+  },
+  {
+    "ip": "192.168.1.40",
+    "mac": "AA:BB:CC:DD:EE:40",
+    "hostname": "printer.local",
+    "open_ports": [
+      {
+        "port": 80,
+        "service": "HTTP",
+        "status": "open",
+        "server": "HP HTTP Server",
+        "title": "HP LaserJet Configuration"
+      },
+      {
+        "port": 443,
+        "service": "HTTPS",
+        "status": "open",
+        "server": "HP HTTP Server"
+      },
+      {
+        "port": 515,
+        "service": "LPD",
+        "status": "open"
+      },
+      {
+        "port": 631,
+        "service": "IPP",
+        "status": "open"
+      },
+      {
+        "port": 9100,
+        "service": "JetDirect",
+        "status": "open"
+      }
+    ]
+  },
+  {
+    "ip": "192.168.1.50",
+    "mac": "AA:BB:CC:DD:EE:50",
+    "hostname": "iot-gateway.local",
+    "open_ports": [
+      {
+        "port": 22,
+        "service": "SSH",
+        "status": "open",
+        "banner": "Dropbear 2022.83"
+      },
+      {
+        "port": 1883,
+        "service": "MQTT",
+        "status": "open"
+      },
+      {
+        "port": 8080,
+        "service": "HTTP-Proxy",
+        "status": "open",
+        "server": "Mosquitto HTTP"
+      }
+    ]
+  },
+  {
+    "ip": "192.168.1.60",
+    "mac": "AA:BB:CC:DD:EE:60",
+    "hostname": "dev-server.local",
+    "open_ports": [
+      {
+        "port": 22,
+        "service": "SSH",
+        "status": "open",
+        "banner": "OpenSSH 9.2p1 Arch"
+      },
+      {
+        "port": 80,
+        "service": "HTTP",
+        "status": "open",
+        "server": "nginx/1.24.0",
+        "title": "Dev Server"
+      },
+      {
+        "port": 3000,
+        "service": "Node.js",
+        "status": "open",
+        "server": "Express",
+        "title": "Dev Dashboard"
+      },
+      {
+        "port": 5000,
+        "service": "Flask",
+        "status": "open",
+        "server": "Werkzeug/2.3.6",
+        "title": "Flask API"
+      },
+      {
+        "port": 5432,
+        "service": "PostgreSQL",
+        "status": "open",
+        "banner": "15.3"
+      },
+      {
+        "port": 27017,
+        "service": "MongoDB",
+        "status": "open",
+        "banner": "MongoDB 6.0.6"
+      }
+    ]
+  },
+  {
+    "ip": "192.168.1.70",
+    "mac": "AA:BB:CC:DD:EE:70",
+    "hostname": "monitor.local",
+    "open_ports": [
+      {
+        "port": 22,
+        "service": "SSH",
+        "status": "open",
+        "banner": "OpenSSH 8.6p1"
+      },
+      {
+        "port": 3000,
+        "service": "Grafana",
+        "status": "open",
+        "server": "Grafana",
+        "title": "Grafana"
+      },
+      {
+        "port": 5601,
+        "service": "Kibana",
+        "status": "open",
+        "server": "Kibana",
+        "title": "Kibana"
+      },
+      {
+        "port": 9090,
+        "service": "Prometheus",
+        "status": "open",
+        "server": "Prometheus",
+        "title": "Prometheus"
+      },
+      {
+        "port": 9200,
+        "service": "Elasticsearch",
+        "status": "open",
+        "server": "Elasticsearch 8.8.2"
+      }
+    ]
+  }
+];
+const gateway = {"ip": "192.168.1.1", "mac": "00:11:22:33:44:01", "hostname": "gateway.local", "open_ports": [{"port": 22, "service": "SSH", "status": "open", "banner": "OpenSSH 8.9p1 Ubuntu"}, {"port": 80, "service": "HTTP", "status": "open", "server": "nginx/1.18.0", "title": "Router Admin"}, {"port": 443, "service": "HTTPS", "status": "open", "server": "nginx/1.18.0", "title": "Router Admin"}]};
+
+function showHostDetail(idx) {
+  let data = idx === -1 ? gateway : hosts[idx];
+  let title = idx === -1 ? "🌐 网关信息" : "💻 主机 #"+(idx+1);
+  document.getElementById("detailTitle").textContent = title;
+
+  let html = `<p><strong>IP地址:</strong> ${data.ip}</p>`;
+  html += `<p><strong>MAC地址:</strong> <code>${data.mac}</code></p>`;
+  if (data.hostname) html += `<p><strong>主机名:</strong> ${data.hostname}</p>`;
+
+  let ports = data.open_ports || [];
+  if (ports.length > 0) {
+    html += `<h4 style="margin-top:16px;">开放端口 (${ports.length})</h4>`;
+    html += '<table><tr><th>端口</th><th>服务</th><th>状态</th><th>详情</th><th>风险</th></tr>';
+    ports.forEach(p => {
+      let risk = [21,22,23,135,139,445,1433,1521,3306,3389,5432,6379,27017].includes(p.port)
+        ? '<span class="risk-tag">高风险</span>' : '';
+      let detail = p.banner || (p.server ? p.server + (p.title ? ' | ' + p.title : '') : '') || '-';
+      html += `<tr><td>${p.port}</td><td>${p.service}</td><td>${p.status}</td><td style="font-size:11px;">${detail}</td><td>${risk}</td></tr>`;
+    });
+    html += '</table>';
+  } else {
+    html += '<p style="color:#666;">无开放端口</p>';
+  }
+
+  document.getElementById("detailContent").innerHTML = html;
+  document.getElementById("detailPanel").style.display = "block";
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,330 @@
+{
+  "subnet": "192.168.1.0/24",
+  "timestamp": "2026-06-16T10:00:00",
+  "gateway": {
+    "ip": "192.168.1.1",
+    "mac": "00:11:22:33:44:01",
+    "hostname": "gateway.local",
+    "open_ports": [
+      {
+        "port": 22,
+        "service": "SSH",
+        "status": "open",
+        "banner": "OpenSSH 8.9p1 Ubuntu"
+      },
+      {
+        "port": 80,
+        "service": "HTTP",
+        "status": "open",
+        "server": "nginx/1.18.0",
+        "title": "Router Admin"
+      },
+      {
+        "port": 443,
+        "service": "HTTPS",
+        "status": "open",
+        "server": "nginx/1.18.0",
+        "title": "Router Admin"
+      }
+    ]
+  },
+  "hosts": [
+    {
+      "ip": "192.168.1.10",
+      "mac": "AA:BB:CC:DD:EE:10",
+      "hostname": "server01.local",
+      "open_ports": [
+        {
+          "port": 22,
+          "service": "SSH",
+          "status": "open",
+          "banner": "OpenSSH 9.0p1 Debian"
+        },
+        {
+          "port": 80,
+          "service": "HTTP",
+          "status": "open",
+          "server": "Apache/2.4.54",
+          "title": "Welcome to Server01"
+        },
+        {
+          "port": 443,
+          "service": "HTTPS",
+          "status": "open",
+          "server": "Apache/2.4.54",
+          "title": "Welcome to Server01"
+        },
+        {
+          "port": 3306,
+          "service": "MySQL",
+          "status": "open",
+          "banner": "8.0.31"
+        },
+        {
+          "port": 8080,
+          "service": "HTTP-Proxy",
+          "status": "open",
+          "server": "Tomcat/9.0.65",
+          "title": "Tomcat Web App"
+        }
+      ]
+    },
+    {
+      "ip": "192.168.1.11",
+      "mac": "AA:BB:CC:DD:EE:11",
+      "hostname": "server02.local",
+      "open_ports": [
+        {
+          "port": 22,
+          "service": "SSH",
+          "status": "open",
+          "banner": "OpenSSH 8.4p1 RHEL"
+        },
+        {
+          "port": 5432,
+          "service": "PostgreSQL",
+          "status": "open",
+          "banner": "14.5"
+        },
+        {
+          "port": 6379,
+          "service": "Redis",
+          "status": "open",
+          "banner": "Redis 7.0.5"
+        }
+      ]
+    },
+    {
+      "ip": "192.168.1.20",
+      "mac": "AA:BB:CC:DD:EE:20",
+      "hostname": "desktop-01.local",
+      "open_ports": [
+        {
+          "port": 22,
+          "service": "SSH",
+          "status": "open",
+          "banner": "OpenSSH 9.1p1 Ubuntu"
+        },
+        {
+          "port": 3389,
+          "service": "RDP",
+          "status": "open"
+        },
+        {
+          "port": 5900,
+          "service": "VNC",
+          "status": "open"
+        }
+      ]
+    },
+    {
+      "ip": "192.168.1.21",
+      "mac": "AA:BB:CC:DD:EE:21",
+      "hostname": "desktop-02.local",
+      "open_ports": [
+        {
+          "port": 135,
+          "service": "RPC",
+          "status": "open"
+        },
+        {
+          "port": 139,
+          "service": "NetBIOS",
+          "status": "open"
+        },
+        {
+          "port": 445,
+          "service": "SMB",
+          "status": "open"
+        },
+        {
+          "port": 3389,
+          "service": "RDP",
+          "status": "open"
+        }
+      ]
+    },
+    {
+      "ip": "192.168.1.30",
+      "mac": "AA:BB:CC:DD:EE:30",
+      "hostname": "nas.local",
+      "open_ports": [
+        {
+          "port": 21,
+          "service": "FTP",
+          "status": "open",
+          "banner": "vsftpd 3.0.5"
+        },
+        {
+          "port": 22,
+          "service": "SSH",
+          "status": "open",
+          "banner": "OpenSSH 8.2p1"
+        },
+        {
+          "port": 80,
+          "service": "HTTP",
+          "status": "open",
+          "server": "lighttpd/1.4.67",
+          "title": "NAS Dashboard"
+        },
+        {
+          "port": 111,
+          "service": "RPC",
+          "status": "open"
+        },
+        {
+          "port": 2049,
+          "service": "NFS",
+          "status": "open"
+        }
+      ]
+    },
+    {
+      "ip": "192.168.1.40",
+      "mac": "AA:BB:CC:DD:EE:40",
+      "hostname": "printer.local",
+      "open_ports": [
+        {
+          "port": 80,
+          "service": "HTTP",
+          "status": "open",
+          "server": "HP HTTP Server",
+          "title": "HP LaserJet Configuration"
+        },
+        {
+          "port": 443,
+          "service": "HTTPS",
+          "status": "open",
+          "server": "HP HTTP Server"
+        },
+        {
+          "port": 515,
+          "service": "LPD",
+          "status": "open"
+        },
+        {
+          "port": 631,
+          "service": "IPP",
+          "status": "open"
+        },
+        {
+          "port": 9100,
+          "service": "JetDirect",
+          "status": "open"
+        }
+      ]
+    },
+    {
+      "ip": "192.168.1.50",
+      "mac": "AA:BB:CC:DD:EE:50",
+      "hostname": "iot-gateway.local",
+      "open_ports": [
+        {
+          "port": 22,
+          "service": "SSH",
+          "status": "open",
+          "banner": "Dropbear 2022.83"
+        },
+        {
+          "port": 1883,
+          "service": "MQTT",
+          "status": "open"
+        },
+        {
+          "port": 8080,
+          "service": "HTTP-Proxy",
+          "status": "open",
+          "server": "Mosquitto HTTP"
+        }
+      ]
+    },
+    {
+      "ip": "192.168.1.60",
+      "mac": "AA:BB:CC:DD:EE:60",
+      "hostname": "dev-server.local",
+      "open_ports": [
+        {
+          "port": 22,
+          "service": "SSH",
+          "status": "open",
+          "banner": "OpenSSH 9.2p1 Arch"
+        },
+        {
+          "port": 80,
+          "service": "HTTP",
+          "status": "open",
+          "server": "nginx/1.24.0",
+          "title": "Dev Server"
+        },
+        {
+          "port": 3000,
+          "service": "Node.js",
+          "status": "open",
+          "server": "Express",
+          "title": "Dev Dashboard"
+        },
+        {
+          "port": 5000,
+          "service": "Flask",
+          "status": "open",
+          "server": "Werkzeug/2.3.6",
+          "title": "Flask API"
+        },
+        {
+          "port": 5432,
+          "service": "PostgreSQL",
+          "status": "open",
+          "banner": "15.3"
+        },
+        {
+          "port": 27017,
+          "service": "MongoDB",
+          "status": "open",
+          "banner": "MongoDB 6.0.6"
+        }
+      ]
+    },
+    {
+      "ip": "192.168.1.70",
+      "mac": "AA:BB:CC:DD:EE:70",
+      "hostname": "monitor.local",
+      "open_ports": [
+        {
+          "port": 22,
+          "service": "SSH",
+          "status": "open",
+          "banner": "OpenSSH 8.6p1"
+        },
+        {
+          "port": 3000,
+          "service": "Grafana",
+          "status": "open",
+          "server": "Grafana",
+          "title": "Grafana"
+        },
+        {
+          "port": 5601,
+          "service": "Kibana",
+          "status": "open",
+          "server": "Kibana",
+          "title": "Kibana"
+        },
+        {
+          "port": 9090,
+          "service": "Prometheus",
+          "status": "open",
+          "server": "Prometheus",
+          "title": "Prometheus"
+        },
+        {
+          "port": 9200,
+          "service": "Elasticsearch",
+          "status": "open",
+          "server": "Elasticsearch 8.8.2"
+        }
+      ]
+    }
+  ],
+  "snapshot_id": "eb7da678e6ce"
+}

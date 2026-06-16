@@ -1,0 +1,32 @@
+digraph NetworkTopology {
+    rankdir=LR;
+    node [shape=box, style=filled, fillcolor=lightblue, fontname=Arial];
+    edge [color=gray];
+
+    gateway [label="GATEWAY\n192.168.1.1\n00:11:22:33:44:01\n---开放端口---\n22/SSH\n80/HTTP\n443/HTTPS", fillcolor=gold, shape=box3d];
+
+    host_0 [label="主机 1\n192.168.1.10\nAA:BB:CC:DD:EE:10\nserver01.local\n---开放端口---\n22/SSH\n80/HTTP\n443/HTTPS\n3306/MySQL\n8080/HTTP-Proxy", fillcolor=lightgreen, shape=box];
+    host_1 [label="主机 2\n192.168.1.11\nAA:BB:CC:DD:EE:11\nserver02.local\n---开放端口---\n22/SSH\n5432/PostgreSQL\n6379/Redis", fillcolor=lightgreen, shape=box];
+    host_2 [label="主机 3\n192.168.1.20\nAA:BB:CC:DD:EE:20\ndesktop-01.local\n---开放端口---\n22/SSH\n3389/RDP\n5900/VNC", fillcolor=lightgreen, shape=box];
+    host_3 [label="主机 4\n192.168.1.21\nAA:BB:CC:DD:EE:21\ndesktop-02.local\n---开放端口---\n135/RPC\n139/NetBIOS\n445/SMB\n3389/RDP", fillcolor=lightgreen, shape=box];
+    host_4 [label="主机 5\n192.168.1.30\nAA:BB:CC:DD:EE:30\nnas.local\n---开放端口---\n21/FTP\n22/SSH\n80/HTTP\n111/RPC\n2049/NFS", fillcolor=lightgreen, shape=box];
+    host_5 [label="主机 6\n192.168.1.40\nAA:BB:CC:DD:EE:40\nprinter.local\n---开放端口---\n80/HTTP\n443/HTTPS\n515/LPD\n631/IPP\n9100/JetDirect", fillcolor=lightblue, shape=box];
+    host_6 [label="主机 7\n192.168.1.50\nAA:BB:CC:DD:EE:50\niot-gateway.local\n---开放端口---\n22/SSH\n1883/MQTT\n8080/HTTP-Proxy", fillcolor=lightgreen, shape=box];
+    host_7 [label="主机 8\n192.168.1.60\nAA:BB:CC:DD:EE:60\ndev-server.local\n---开放端口---\n22/SSH\n80/HTTP\n3000/Node.js\n5000/Flask\n5432/PostgreSQL\n27017/MongoDB", fillcolor=lightgreen, shape=box];
+    host_8 [label="主机 9\n192.168.1.70\nAA:BB:CC:DD:EE:70\nmonitor.local\n---开放端口---\n22/SSH\n3000/Grafana\n5601/Kibana\n9090/Prometheus\n9200/Elasticsearch", fillcolor=lightgreen, shape=box];
+
+    // 拓扑连接
+    gateway -> host_0;
+    gateway -> host_1;
+    gateway -> host_2;
+    gateway -> host_3;
+    gateway -> host_4;
+    gateway -> host_5;
+    gateway -> host_6;
+    gateway -> host_7;
+    gateway -> host_8;
+
+    label = "局域网拓扑图 - 192.168.1.0/24";
+    labelloc = "t";
+    fontsize = 18;
+}
